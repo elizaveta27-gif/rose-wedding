@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебное приглашение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream:      #FDF2EA;
+            --cream-dark: #F5E4D8;
+            --gold:       #C9A462;
+            --gold-dark:  #A07832;
+            --gold-pale:  #E8D4A8;
+            --text:       #4A2E1A;
+            --text-mid:   #7A5040;
+            --text-light: #AA8060;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse 90% 70% at 50% 50%, #FDF2EA 25%, #F8E4D8 70%, #F0D4C4 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: visible;
+        }
+
+        /* Золотая рамка */
+        .hero-border {
+            position: absolute;
+            inset: 28px;
+            border: 1px solid rgba(201,164,98,0.35);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-border::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(201,164,98,0.15);
+        }
+
+        /* ===== 4 угловых розы ===== */
+        .rose-corner {
+            position: absolute;
+            width: 260px;
+            height: 390px;
+            pointer-events: none;
+            z-index: 2;
+            mix-blend-mode: multiply;
+            opacity: 0.82;
+            object-fit: contain;
+        }
+        .rose-tl { top: -60px; left: -40px; transform-origin: center; transform: rotate(195deg); }
+        .rose-tr { top: -60px; right: -40px; transform-origin: center; transform: scaleX(-1) rotate(195deg); }
+        .rose-bl { bottom: -60px; left: -40px; transform-origin: center; transform: scaleY(-1) rotate(195deg); }
+        .rose-br { bottom: -60px; right: -40px; transform-origin: center; transform: scale(-1,-1) rotate(195deg); }
+
+        @media (max-width: 600px) {
+            .rose-corner { width: 160px; height: 240px; }
+            .rose-tl { top: -40px; left: -25px; }
+            .rose-tr { top: -40px; right: -25px; }
+            .rose-bl { bottom: -40px; left: -25px; }
+            .rose-br { bottom: -40px; right: -25px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 130px 36px 110px;
+            max-width: 580px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .hero-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.8rem, 12vw, 6.2rem);
+            color: var(--gold-dark);
+            line-height: 1.2;
+            text-shadow: 1px 2px 8px rgba(160,120,50,0.12);
+            margin-bottom: 4px;
+        }
+
+        .gold-rule {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px auto;
+        }
+        .gold-rule-line {
+            height: 1px;
+            width: 52px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .gold-rule-diamond {
+            width: 6px; height: 6px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+        .gold-rule-dot {
+            width: 4px; height: 4px;
+            background: var(--gold-pale);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        .hero-dear {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .hero-text {
+            font-size: 1rem;
+            color: var(--text-mid);
+            max-width: 380px;
+            margin: 0 auto 16px;
+            line-height: 1.85;
+        }
+
+        .hero-date {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+            margin: 10px 0 6px;
+        }
+
+        .hero-venue {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            line-height: 2;
+        }
+
+        .hero-closing {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-dark);
+            margin-top: 10px;
+        }
+
+        /* Gold rings SVG inline */
+        .hero-rings-svg {
+            display: block;
+            margin: 14px auto;
+            width: 80px;
+            height: 40px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section { padding: 80px 0; text-align: center; }
+        .section-cream   { background: var(--cream); }
+        .section-blush   { background: linear-gradient(135deg, #FDF0E8 0%, #F8E4DA 100%); }
+        .section-white   { background: #FFFAF6; }
+
+        .section-tag {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.65rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.4rem, 6vw, 3.2rem);
+            color: var(--gold-dark);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+        .section-text {
+            font-size: 1rem;
+            color: var(--text-mid);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.85;
+        }
+
+        /* ===== COUNTDOWN ===== */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 36px auto 0;
+            flex-wrap: wrap;
+        }
+        .countdown-item {
+            text-align: center;
+            min-width: 80px;
+            padding: 18px 14px;
+            background: rgba(255,255,255,0.75);
+            border: 1px solid rgba(201,164,98,0.28);
+            border-radius: 4px;
+        }
+        .countdown-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: var(--gold-dark);
+            line-height: 1;
+            display: block;
+        }
+        .countdown-label {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.58rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 26px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid rgba(201,164,98,0.2);
+        }
+        .timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .timeline-time {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            min-width: 60px;
+            text-align: right;
+            padding-top: 1px;
+        }
+        .timeline-icon { color: var(--gold); font-size: 0.8rem; padding-top: 4px; flex-shrink: 0; }
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .timeline-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.55; }
+
+        /* ===== DRESSCODE ===== */
+        .palette-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 26px 0 10px;
+            flex-wrap: wrap;
+        }
+        .palette-chip { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+        .palette-swatch {
+            width: 48px; height: 48px; border-radius: 50%;
+            border: 2px solid rgba(201,164,98,0.2);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+        }
+        .palette-name {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.58rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ===== RSVP ===== */
+        .rsvp-form { max-width: 460px; margin: 0 auto; text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        .form-label {
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 8px;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(201,164,98,0.35);
+            border-radius: 3px;
+            background: rgba(255,255,255,0.85);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+        .form-input::placeholder { color: var(--text-light); opacity: 0.6; font-style: italic; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--gold); }
+        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+        .radio-option {
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem; color: var(--text-mid); cursor: pointer;
+        }
+        .radio-option input { accent-color: var(--gold-dark); cursor: pointer; }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(160,120,50,0.28);
+            transition: opacity 0.3s, transform 0.1s;
+        }
+        .btn:hover { opacity: 0.88; }
+        .btn:active { transform: scale(0.99); }
+
+        /* ===== MAP ===== */
+        #map {
+            width: 100%; height: 340px;
+            border-radius: 4px; overflow: hidden;
+            margin-top: 24px;
+            border: 1px solid rgba(201,164,98,0.25);
+        }
+        .map-hint { text-align: center; font-size: 12px; color: var(--text-light); margin-top: 8px; }
+        .maps-open-link {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            margin-top: 12px;
+            font-family: 'Lato', sans-serif; font-weight: 300;
+            font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--gold); text-decoration: none; transition: color 0.2s;
+        }
+        .maps-open-link:hover { color: var(--gold-dark); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            min-height: 250px;
+            padding: 70px 0;
+            background: linear-gradient(180deg, #FDF2EA 0%, #F5DDD0 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--gold-dark);
+            margin-bottom: 8px;
+        }
+        .footer-sub {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        #formMessage { margin-top: 20px; text-align: center; }
+
+        @media (max-width: 600px) {
+            .hero-names { font-size: 3.2rem; }
+            .hero-content { padding: 105px 20px 85px; }
+            .section { padding: 56px 0; }
+            .countdown-number { font-size: 2rem; }
+        }
+    </style>
+<style>
+/* Keep editable content clear of decorations and editor controls. */
+.hero { overflow: hidden; }
+.hero-content { width: min(100%, 580px); overflow-wrap: anywhere; }
+.hero-names { font-size: clamp(3rem, 7vw, 5.4rem); white-space: pre-line; }
+.hero-names .rose-name-separator { display: block; }
+.hero-rings-svg { width: 54px; height: 54px; background: var(--gold-dark); -webkit-mask: url('./assets/wedding-rings.svg') center / contain no-repeat; mask: url('./assets/wedding-rings.svg') center / contain no-repeat; }
+.section { padding-block: 58px; }
+.form-select { appearance: none; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23A07832' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; }
+.timeline + .timeline-add-btn { width: min(100%, 500px); margin: 24px auto 0; }
+.timeline-item > div:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
+.footer .container { max-width: 680px; padding-inline: 150px; overflow-wrap: anywhere; }
+.maps-open-link { flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+    .rose-entrance { transition: opacity .65s ease-out, translate .65s ease-out; }
+    .rose-entrance-pending:not(:focus-within) { opacity: 0; translate: 0 16px; }
+    body:not(.editor-page) .hero .rose-corner { animation: rose-bloom 1s ease-out both; }
+    body:not(.editor-page) .hero .rose-tr, body:not(.editor-page) .hero .rose-br { animation-delay: .15s; }
+    @keyframes rose-bloom { from { opacity: 0; } to { opacity: .82; } }
+}
+@media (max-width: 600px) {
+    .hero-border { inset: 15px; }
+    .hero-content { padding-inline: 28px; }
+    .hero-names { font-size: clamp(2.6rem, 12vw, 3.2rem); }
+    .countdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 300px); }
+    .countdown-item { min-width: 0; }
+    .palette-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; }
+    .palette-name { text-align: center; overflow-wrap: anywhere; }
+    .timeline-item { gap: 10px; }
+    .timeline-time { min-width: 52px; }
+    .footer { padding-block: 65px; }
+    .footer > img { width: 85px !important; height: 135px !important; opacity: .35 !important; bottom: 10px !important; }
+    .footer .container { padding-inline: 60px; }
+    .footer-script { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.25; }
+    .footer-sub { letter-spacing: 2px; line-height: 1.7; }
+}
+@media (max-width: 360px) {
+    .container { padding-inline: 18px; }
+    .footer .container { padding-inline: 48px; }
+    .timeline-item { gap: 8px; }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}}
+</style></head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+    <div class="hero-border"></div>
+
+    <!-- 4 угловых розы — одно изображение, зеркалится CSS transform -->
+    <img src="./assets/rose-line.jpg" class="rose-corner rose-tl" alt="">
+    <img src="./assets/rose-line.jpg" class="rose-corner rose-tr" alt="">
+    <img src="./assets/rose-line.jpg" class="rose-corner rose-bl" alt="">
+    <img src="./assets/rose-line.jpg" class="rose-corner rose-br" alt="">
+
+    <!-- ===== ТЕКСТОВЫЙ КОНТЕНТ HERO ===== -->
+    <div class="hero-content">
+        <div class="hero-eyebrow">Приглашение<br>на свадьбу</div>
+
+        <div class="hero-names js-edit-textarea" data-block-id="hero-names">
+            Алексей<br>&amp;<br>Виктория
+        </div>
+
+        <span class="hero-rings-svg" aria-hidden="true"></span>
+
+        <div class="gold-rule">
+            <div class="gold-rule-line"></div>
+            <div class="gold-rule-dot"></div>
+            <div class="gold-rule-diamond"></div>
+            <div class="gold-rule-dot"></div>
+            <div class="gold-rule-line"></div>
+        </div>
+
+        <div class="hero-dear js-edit-title" data-block-id="hero-dear">Дорогие друзья!</div>
+        <p class="hero-text js-edit-textarea" data-block-id="hero-invitation">
+            Приглашаем вас разделить с нами радость нашего свадебного дня!
+        </p>
+
+        <div class="gold-rule">
+            <div class="gold-rule-line"></div>
+            <div class="gold-rule-diamond"></div>
+            <div class="gold-rule-line"></div>
+        </div>
+
+        <div class="hero-date js-edit-date" data-block-id="hero-date">18 июня 2027</div>
+        <div class="hero-venue js-edit-textarea" data-block-id="hero-venue">
+            Сбор гостей в 15:00<br>
+            Банкетный зал «Вдохновение»<br>
+            ул. Цветочная, 25
+        </div>
+
+        <div class="gold-rule" style="margin-top:16px;">
+            <div class="gold-rule-line"></div>
+            <div class="gold-rule-diamond"></div>
+            <div class="gold-rule-line"></div>
+        </div>
+
+        <div class="hero-closing">С нетерпением ждём вас!</div>
+    </div>
+</section>
+
+<!-- ===== СЧЁТЧИК ===== -->
+<section class="section section-blush">
+    <div class="container">
+        <div class="section-tag">До особенного дня</div>
+        <h2 class="section-title">Осталось совсем немного</h2>
+        <div class="gold-rule"><div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div></div>
+
+        <span data-block-id="wedding-date" style="display:none">2027-06-18</span>
+
+        <div data-editor-only style="text-align:center;margin-bottom:20px;">
+            <label style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:8px;">Дата свадьбы</label>
+            <input type="date" id="wedding-date-input" style="
+                padding:10px 16px;border:1px solid rgba(201,164,98,0.35);border-radius:3px;
+                font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--text);
+                background:rgba(255,255,255,0.8);outline:none;cursor:pointer;">
+        </div>
+
+        <div class="countdown" id="countdown">
+            <div class="countdown-item"><span class="countdown-number" id="days">00</span><div class="countdown-label">Дней</div></div>
+            <div class="countdown-item"><span class="countdown-number" id="hours">00</span><div class="countdown-label">Часов</div></div>
+            <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><div class="countdown-label">Минут</div></div>
+            <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><div class="countdown-label">Секунд</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПРОГРАММА ===== -->
+<section class="section section-white">
+    <div class="container">
+        <div class="section-tag">Сценарий</div>
+        <h2 class="section-title">Программа дня</h2>
+        <div class="gold-rule"><div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div></div>
+
+        <div class="timeline" data-block-id="timeline">
+            <div class="timeline-item" data-timeline-index="0">
+                <div class="timeline-time js-edit-time" data-block-id="timeline-0-time">15:00</div>
+                <div class="timeline-icon">✦</div>
+                <div>
+                    <div class="timeline-title js-edit-title" data-block-id="timeline-0-title">Сбор гостей</div>
+                    <div class="timeline-desc js-edit-textarea" data-block-id="timeline-0-desc">Фуршет и тёплые встречи в зале</div>
+                </div>
+            </div>
+            <div class="timeline-item" data-timeline-index="1">
+                <div class="timeline-time js-edit-time" data-block-id="timeline-1-time">16:00</div>
+                <div class="timeline-icon">✦</div>
+                <div>
+                    <div class="timeline-title js-edit-title" data-block-id="timeline-1-title">Церемония</div>
+                    <div class="timeline-desc js-edit-textarea" data-block-id="timeline-1-desc">Торжественная регистрация брака</div>
+                </div>
+            </div>
+            <div class="timeline-item" data-timeline-index="2">
+                <div class="timeline-time js-edit-time" data-block-id="timeline-2-time">17:30</div>
+                <div class="timeline-icon">✦</div>
+                <div>
+                    <div class="timeline-title js-edit-title" data-block-id="timeline-2-title">Прогулка</div>
+                    <div class="timeline-desc js-edit-textarea" data-block-id="timeline-2-desc">Фотосессия и шампанское в саду</div>
+                </div>
+            </div>
+            <div class="timeline-item" data-timeline-index="3">
+                <div class="timeline-time js-edit-time" data-block-id="timeline-3-time">19:00</div>
+                <div class="timeline-icon">✦</div>
+                <div>
+                    <div class="timeline-title js-edit-title" data-block-id="timeline-3-title">Банкет</div>
+                    <div class="timeline-desc js-edit-textarea" data-block-id="timeline-3-desc">Торжественный ужин, тосты и танцы</div>
+                </div>
+            </div>
+            <div class="timeline-item" data-timeline-index="4">
+                <div class="timeline-time js-edit-time" data-block-id="timeline-4-time">23:00</div>
+                <div class="timeline-icon">✦</div>
+                <div>
+                    <div class="timeline-title js-edit-title" data-block-id="timeline-4-title">Завершение</div>
+                    <div class="timeline-desc js-edit-textarea" data-block-id="timeline-4-desc">Финальный танец и тёплые объятия</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ДРЕСС-КОД ===== -->
+<section class="section section-blush">
+    <div class="container">
+        <div class="section-tag">Для вас</div>
+        <h2 class="section-title js-edit-title" data-block-id="dress-code-title">Дресс-код</h2>
+        <div class="gold-rule"><div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div></div>
+        <p class="section-text js-edit-textarea" data-block-id="dress-code-text" style="margin-bottom:8px;">
+            Будем благодарны, если вы поддержите нежную палитру нашего торжества.
+        </p>
+        <div class="palette-row">
+            <div class="palette-chip"><div class="palette-swatch js-edit-color" data-block-id="dress-code-color-0" data-color-block="true" style="background:#F0C8BC;"></div><div class="palette-name">Нежно-розовый</div></div>
+            <div class="palette-chip"><div class="palette-swatch" style="background:#E8D4C0;"></div><div class="palette-name">Пудровый</div></div>
+            <div class="palette-chip"><div class="palette-swatch" style="background:#C9A462;"></div><div class="palette-name">Золотой</div></div>
+            <div class="palette-chip"><div class="palette-swatch" style="background:#D4C0B0;"></div><div class="palette-name">Шампань</div></div>
+            <div class="palette-chip"><div class="palette-swatch" style="background:#B8CC9A;"></div><div class="palette-name">Шалфей</div></div>
+            <div class="palette-chip"><div class="palette-swatch" style="background:#FDF2EA;"></div><div class="palette-name">Кремовый</div></div>
+        </div>
+        <p class="section-text js-edit-textarea" data-block-id="dress-code-note" style="margin-top:8px;font-size:0.88rem;">
+            Просьба не надевать белое — это цвет невесты.
+        </p>
+    </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="section section-white">
+    <div class="container">
+        <div class="section-tag">Ваш ответ</div>
+        <h2 class="section-title">Подтвердите присутствие</h2>
+        <div class="gold-rule"><div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div></div>
+        <form class="rsvp-form" id="rsvpForm">
+            <div class="form-group">
+                <label class="form-label">Ваше имя</label>
+                <input type="text" class="form-input" id="guestName" name="name" required placeholder="Иванова Мария">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Вы придёте?</label>
+                <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="attendance" value="yes" checked> Буду с радостью</label>
+                    <label class="radio-option"><input type="radio" name="attendance" value="no"> К сожалению, нет</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Количество гостей</label>
+                <select class="form-select" id="guestCount" name="guests">
+                    <option value="1">Только я</option>
+                    <option value="2">Я и мой партнёр</option>
+                    <option value="3">Семья (3+)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Пожелания по меню</label>
+                <input type="text" class="form-input" id="foodPreference" name="food_preference" placeholder="Аллергии, предпочтения...">
+            </div>
+            <button type="submit" class="btn">Отправить ответ</button>
+        </form>
+        <div id="formMessage"></div>
+        <div id="rsvp-thanks" style="display:none;text-align:center;padding:40px 0;">
+            <div style="font-family:'Great Vibes',cursive;font-size:2.8rem;color:var(--gold-dark);margin-bottom:8px;">Спасибо!</div>
+            <p style="color:var(--text-mid);">Мы получили ваш ответ и очень ждём встречи.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== МЕСТО ===== -->
+<section class="section section-blush">
+    <div class="container">
+        <div class="section-tag">Место</div>
+        <h2 class="section-title">Место проведения</h2>
+        <div class="gold-rule"><div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div></div>
+        <p class="js-edit-textarea" data-block-id="venue-name"
+            style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--text);margin-bottom:6px;">
+            Банкетный зал «Вдохновение»
+        </p>
+        <p class="js-edit-textarea" data-block-id="venue-address"
+            style="font-size:0.9rem;color:var(--text-mid);">
+            г. Москва, ул. Цветочная, 25
+        </p>
+        <p class="js-edit-title" data-block-id="coordinator-title" style="font-size:0.85rem;color:var(--text-mid);margin-top:14px;">Координатор</p>
+        <p class="js-edit-textarea" data-block-id="coordinator-contact" style="font-size:0.85rem;color:var(--text-mid);">Анна, +7 900 000-00-00</p>
+        <span data-block-id="venue-lat" style="display:none">55.755826</span>
+        <span data-block-id="venue-lng" style="display:none">37.617300</span>
+        <div id="map"></div>
+        <!--        todo вернуть-->
+<!--        <p class="map-hint" id="map-hint">📍 Кликните на карту, чтобы выбрать место</p>-->
+        <a class="maps-open-link" id="maps-link" href="#" target="_blank" rel="noopener" style="display:none">Построить маршрут →</a>
+    </div>
+</section>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer class="footer">
+    <!-- Маленькие розочки в подвале -->
+    <img src="./assets/rose-line.jpg" style="position:absolute;bottom:20px;left:-15px;width:140px;height:210px;pointer-events:none;mix-blend-mode:multiply;opacity:0.65;object-fit:contain;transform:scaleY(-1);transform-origin:center;" alt="">
+    <img src="./assets/rose-line.jpg" style="position:absolute;bottom:20px;right:-15px;width:140px;height:210px;pointer-events:none;mix-blend-mode:multiply;opacity:0.65;object-fit:contain;transform:scale(-1,-1);transform-origin:center;" alt="">
+    <div class="container" style="position:relative;z-index:1;">
+        <div class="footer-script js-edit-title" data-block-id="footer-title">
+            С нетерпением ждём вас!
+        </div>
+        <div class="gold-rule" style="margin:12px auto 14px;max-width:200px;">
+            <div class="gold-rule-line"></div><div class="gold-rule-diamond"></div><div class="gold-rule-line"></div>
+        </div>
+        <div class="footer-sub js-edit-title" data-block-id="footer-meta">Алексей &amp; Виктория · 18 июня 2027</div>
+        <a data-vibe-brand href="#" style="display:inline-block;margin-top:16px;color:inherit;opacity:.4;font:10px/1 Lato,sans-serif;letter-spacing:.1em;text-decoration:none;">Vibe</a>
+    </div>
+</footer>
+
+<script src="./js/template-bindings.js"></script>
+<script>window.bindTemplateBlocks?.('template_7', document);</script>
+<script src="./js/countdown.js"></script>
+<script src="./js/standalone.js"></script>
+</body></html>
